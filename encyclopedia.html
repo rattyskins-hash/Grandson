@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Search and explore a growing, image-led directory of firearm models, classifications and responsible historical context.">
+    <title>Explore the Collection — Grandson Armoury</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <nav class="navbar" id="navbar" aria-label="Main navigation">
+        <div class="nav-inner">
+            <a class="brand" href="index.html"><i class="brand-mark" aria-hidden="true"></i>GRANDSON <span>ARMOURY</span></a>
+            <ul class="nav-links" id="primary-nav">
+                <li><a href="index.html">Home</a></li><li><a href="encyclopedia.html" aria-current="page">Collection</a></li><li><a href="ammunition.html">Ammunition</a></li><li><a href="marksmanship.html">Marksmanship</a></li><li><a href="history.html">History</a></li><li><a href="safety.html">Safety</a></li><li><a href="about.html">About</a></li>
+            </ul>
+            <div class="nav-actions"><button class="icon-button" id="mode-toggle" type="button" aria-label="Switch to light reading mode">◐</button><button class="icon-button menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation">☰</button></div>
+        </div>
+    </nav>
+    <header class="directory-hero">
+        <div class="wrap directory-hero-inner">
+            <div><span class="eyebrow">Search. Sort. Discover.</span><h1>The collection<br><span>is yours to explore.</span></h1><p>Browse real-world models, manufacturers, origins and broad design classifications. Every entry is educational, not operational.</p><a class="button" href="#collection">Jump into the directory <span aria-hidden="true">↓</span></a></div>
+            <div class="directory-hero-art"><img src="https://upload.wikimedia.org/wikipedia/commons/3/36/FN_SCAR-L_and_SCAR-H.png" alt="FN SCAR rifle models shown in a public-domain photograph"><span class="art-caption">FIELD NOTES<br>VOL. 01</span><div class="speech-bubble">Every design has a story.</div></div>
+        </div>
+    </header>
+    <main id="main">
+        <section class="section category-section" aria-labelledby="category-title">
+            <div class="wrap"><div class="section-heading"><span class="eyebrow">Choose a lane</span><h2 id="category-title">Category explorer</h2><p>Counts come directly from the full collection. Pick a category to narrow the directory.</p></div><div class="category-grid" id="directory-category-grid"></div></div>
+        </section>
+        <section class="section directory-section" id="collection">
+            <div class="wrap">
+                <div class="section-heading"><span class="eyebrow">The searchable directory</span><h2>Find your next discovery</h2><p>Search across all entries by model, maker, category, origin or broad design terms. Combine search with filters and sorting.</p></div>
+                <div class="search-bar">
+                    <label class="sr-only" for="firearm-search">Search the complete firearm collection</label>
+                    <span class="search-icon" aria-hidden="true">⌕</span>
+                    <input class="search-field" id="firearm-search" type="search" list="search-suggestions" placeholder="Try “Glock”, “rifle”, “Austria” or “Beretta 92FS”…" autocomplete="off">
+                    <datalist id="search-suggestions"></datalist>
+                    <button class="clear-search" id="search-clear" type="button" aria-label="Clear search">×</button>
+                </div>
+                <div class="filter-panel" aria-label="Filter and sort the collection">
+                    <label>Category<select id="category-filter"><option value="">All categories</option></select></label>
+                    <label>Manufacturer<select id="manufacturer-filter"><option value="">All manufacturers</option></select></label>
+                    <label>Country<select id="country-filter"><option value="">All countries</option></select></label>
+                    <label>Introduction period<select id="period-filter"><option value="">Any period</option><option value="before-1950">Before 1950</option><option value="1950-1999">1950–1999</option><option value="2000-plus">2000–present</option></select></label>
+                    <label>Sort by<select id="sort-filter"><option value="recent">Recently added</option><option value="name">Name A–Z</option><option value="manufacturer">Manufacturer A–Z</option></select></label>
+                </div>
+                <div class="results-toolbar"><p class="search-status" id="search-status" role="status" aria-live="polite"></p><button class="text-button" id="reset-filters" type="button">Reset filters</button><button class="text-button" type="button" data-random-discovery>Random discovery <span aria-hidden="true">⤨</span></button></div>
+                <div class="card-grid" id="firearm-grid" aria-live="polite"></div>
+            </div>
+        </section>
+        <section class="section section-offset">
+            <div class="wrap"><div class="section-heading"><span class="eyebrow">Your browsing session</span><h2>Recently viewed</h2></div><div class="card-grid recent-grid" id="recently-viewed"><p class="empty-state">Open an entry to start your discovery trail.</p></div></div>
+        </section>
+        <section class="section"><div class="wrap"><aside class="safety-callout"><span class="eyebrow">Knowledge, with care</span><h2>Explore design and history responsibly.</h2><p>Entries summarize identification, broad classification and context. They do not provide instructions for firing, tactics, manufacturing or modification.</p><a class="button" href="safety.html">Read safety principles <span aria-hidden="true">↗</span></a></aside></div></section>
+    </main>
+    <div class="modal-backdrop" id="exhibit-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <article class="exhibit-modal">
+            <button class="modal-close" id="modal-close" type="button" aria-label="Close entry">×</button>
+            <img class="modal-hero" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="">
+            <div class="modal-content"><span class="card-kicker modal-kicker"></span><h2 id="modal-title"></h2><p class="modal-intro"></p><a class="image-credit modal-credit" href="#" target="_blank" rel="noopener noreferrer"></a><div class="modal-details"></div><div class="related-models" id="related-models"></div></div>
+        </article>
+    </div>
+    <footer><div class="wrap">
+        <div class="footer-grid"><div class="footer-brand"><h2>GRANDSON <span>ARMOURY</span></h2><p>A playful, responsible guide to firearm design, classification and history.</p></div><div class="footer-col"><h3>Explore</h3><ul><li><a href="index.html">Home</a></li><li><a href="ammunition.html">Ammunition</a></li><li><a href="marksmanship.html">Marksmanship</a></li></ul></div><div class="footer-col"><h3>More</h3><ul><li><a href="history.html">History</a></li><li><a href="safety.html">Safety &amp; responsibility</a></li><li><a href="about.html">About &amp; sources</a></li></ul></div></div>
+        <div class="footer-bottom"><p>© 2026 Grandson Armoury Educational Encyclopedia.</p><p>Educational identification and historical context only. No firing, tactical, manufacturing or modification instructions.</p></div>
+    </div></footer>
+    <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top">↑</button>
+</body>
+</html>
