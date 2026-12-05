@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Explore an interactive, image-led guide to firearm designs, classifications and history.">
+    <title>Grandson Armoury — Modern Firearms Explorer</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <nav class="navbar" id="navbar" aria-label="Main navigation">
+        <div class="nav-inner">
+            <a class="brand" href="#home"><i class="brand-mark" aria-hidden="true"></i>GRANDSON <span>ARMOURY</span></a>
+            <ul class="nav-links" id="primary-nav">
+                <li><a href="#home" aria-current="page">Home</a></li><li><a href="#collection-page">Collection</a></li><li><a href="#ammunition-page">Ammunition</a></li><li><a href="#marksmanship-page">Marksmanship</a></li><li><a href="#history-page">History</a></li><li><a href="#safety-page">Safety</a></li><li><a href="#about-page">About</a></li>
+            </ul>
+            <div class="nav-actions"><button class="icon-button" id="mode-toggle" type="button" aria-label="Switch to light reading mode">◐</button><button class="icon-button menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation">☰</button></div>
+        </div>
+    </nav>
+    <header class="hero hero-modern" id="home">
+        <div class="hero-content">
+            <span class="eyebrow">Your interactive design explorer</span>
+            <h1>Welcome to<br><span>the armoury!</span></h1>
+            <p class="hero-copy">Explore the world of modern firearms. Discover different designs, classifications, engineering and fascinating facts.</p>
+            <div class="hero-buttons"><a class="button" href="#collection-page">Explore collection <span aria-hidden="true">↗</span></a><a class="button button-outline" href="#category-explorer">Discover categories</a></div>
+            <div class="speech-bubble bubble-main">What's your next discovery?<span aria-hidden="true">✦</span></div>
+        </div>
+        <div class="hero-collage" aria-label="Photo collage of modern firearm models">
+            <figure class="collage-shot collage-one"><img src="https://upload.wikimedia.org/wikipedia/commons/3/37/SIG_Sauer_P320_compact_pistol.jpg" alt="SIG Sauer P320 compact pistol" fetchpriority="high"><figcaption>DESIGN SPOTLIGHT</figcaption></figure>
+            <figure class="collage-shot collage-two"><img src="https://upload.wikimedia.org/wikipedia/commons/4/48/Glock_17.JPG" alt="Glock 17 pistol" fetchpriority="high"><figcaption>HANDGUNS</figcaption></figure>
+            <figure class="collage-shot collage-three"><img src="https://upload.wikimedia.org/wikipedia/commons/3/36/FN_SCAR-L_and_SCAR-H.png" alt="FN SCAR-L and SCAR-H rifles" fetchpriority="high"><figcaption>RIFLES</figcaption></figure>
+            <div class="speech-bubble bubble-side">Every design has a story.</div>
+            <span class="comic-sticker">LOOK<br>CLOSER!</span>
+        </div>
+    </header>
+    <main id="main">
+        <section class="section stats-section" aria-label="Live collection statistics">
+            <div class="wrap stat-strip">
+                <div class="stat"><strong id="collection-total">0</strong><span>Collection entries</span></div>
+                <div class="stat"><strong id="category-total">0</strong><span>Categories</span></div>
+                <div class="stat"><strong id="manufacturer-total">0</strong><span>Manufacturers</span></div>
+                <div class="stat"><strong id="recently-added-total">0</strong><span>Recently added</span></div>
+            </div>
+        </section>
+        <section class="section" id="category-explorer">
+            <div class="wrap">
+                <div class="section-heading"><span class="eyebrow">Pick your path</span><h2>Explore by category</h2><p>Browse broad classifications and see how many collection entries match each one.</p></div>
+                <div class="category-grid" id="home-category-grid"></div>
+            </div>
+        </section>
+        <section class="section section-offset">
+            <div class="wrap discovery-layout">
+                <article class="feature-panel" id="firearm-of-day">
+                    <span class="eyebrow">Today's feature</span>
+                    <div id="featured-firearm"><p>Loading today's discovery…</p></div>
+                </article>
+                <article class="fact-panel">
+                    <span class="eyebrow">Did you know?</span>
+                    <p class="fact-copy" id="did-you-know">Loading a collection fact…</p>
+                    <button class="button button-outline" type="button" data-random-discovery>Surprise me <span aria-hidden="true">⤨</span></button>
+                </article>
+            </div>
+        </section>
+        <section class="section">
+            <div class="wrap">
+                <div class="section-heading"><span class="eyebrow">Fresh from the collection</span><h2>Recently added</h2><p>Newly catalogued models and classifications. Open a card for design context and facts.</p></div>
+                <div class="card-grid recent-grid" id="recently-added"></div>
+            </div>
+        </section>
+        <section class="section section-offset">
+            <div class="wrap">
+                <div class="section-heading"><span class="eyebrow">Your browsing session</span><h2>Recently viewed</h2></div>
+                <div class="card-grid recent-grid" id="home-recently-viewed"><p class="empty-state">Your discoveries will appear here as you explore.</p></div>
+            </div>
+        </section>
+        <section class="section">
+            <div class="wrap"><div class="safety-callout"><span class="eyebrow">Explore responsibly</span><h2>Curiosity comes with care.</h2><p>Learn about design and classification without operational guidance. Follow local laws and seek qualified professional instruction.</p><a class="button" href="#safety-page">Explore safety principles <span aria-hidden="true">↗</span></a></div></div>
+        </section>
+        <header class="directory-hero" id="collection-page">
+            <div class="wrap directory-hero-inner">
+                <div><span class="eyebrow">Search. Sort. Discover.</span><h1>The collection<br><span>is yours to explore.</span></h1><p>Browse real-world models, manufacturers, origins and broad design classifications. Every entry is educational, not operational.</p><a class="button" href="#collection">Jump into the directory <span aria-hidden="true">↓</span></a></div>
+                <div class="directory-hero-art"><img src="https://upload.wikimedia.org/wikipedia/commons/3/36/FN_SCAR-L_and_SCAR-H.png" alt="FN SCAR rifle models shown in a public-domain photograph"><span class="art-caption">FIELD NOTES<br>VOL. 01</span><div class="speech-bubble">Every design has a story.</div></div>
+            </div>
+        </header>
+        <section class="section category-section" aria-labelledby="category-title">
+            <div class="wrap"><div class="section-heading"><span class="eyebrow">Choose a lane</span><h2 id="category-title">Category explorer</h2><p>Counts come directly from the full collection. Pick a category to narrow the directory.</p></div><div class="category-grid" id="directory-category-grid"></div></div>
+        </section>
+        <section class="section directory-section" id="collection">
+            <div class="wrap">
+                <div class="section-heading"><span class="eyebrow">The searchable directory</span><h2>Find your next discovery</h2><p>Search across all entries by model, maker, category, origin or broad design terms. Combine search with filters and sorting.</p></div>
+                <div class="search-bar">
+                    <label class="sr-only" for="firearm-search">Search the complete firearm collection</label>
+                    <span class="search-icon" aria-hidden="true">⌕</span>
+                    <input class="search-field" id="firearm-search" type="search" list="search-suggestions" placeholder="Try “Glock”, “rifle”, “Austria” or “Beretta 92FS”…" autocomplete="off">
+                    <datalist id="search-suggestions"></datalist>
+                    <button class="clear-search" id="search-clear" type="button" aria-label="Clear search">×</button>
+                </div>
+                <div class="filter-panel" aria-label="Filter and sort the collection">
+                    <label>Category<select id="category-filter"><option value="">All categories</option></select></label>
+                    <label>Manufacturer<select id="manufacturer-filter"><option value="">All manufacturers</option></select></label>
+                    <label>Country<select id="country-filter"><option value="">All countries</option></select></label>
+                    <label>Introduction period<select id="period-filter"><option value="">Any period</option><option value="before-1950">Before 1950</option><option value="1950-1999">1950–1999</option><option value="2000-plus">2000–present</option></select></label>
+                    <label>Sort by<select id="sort-filter"><option value="recent">Recently added</option><option value="name">Name A–Z</option><option value="manufacturer">Manufacturer A–Z</option></select></label>
+                </div>
+                <div class="results-toolbar"><p class="search-status" id="search-status" role="status" aria-live="polite"></p><button class="text-button" id="reset-filters" type="button">Reset filters</button><button class="text-button" type="button" data-random-discovery>Random discovery <span aria-hidden="true">⤨</span></button></div>
+                <div class="card-grid" id="firearm-grid" aria-live="polite"></div>
+            </div>
+        </section>
+        <section class="section section-offset">
+            <div class="wrap"><div class="section-heading"><span class="eyebrow">Your browsing session</span><h2>Recently viewed</h2></div><div class="card-grid recent-grid" id="recently-viewed"><p class="empty-state">Open an entry to start your discovery trail.</p></div></div>
+        </section>
+        <section class="section"><div class="wrap"><aside class="safety-callout"><span class="eyebrow">Knowledge, with care</span><h2>Explore design and history responsibly.</h2><p>Entries summarize identification, broad classification and context. They do not provide instructions for firing, tactics, manufacturing or modification.</p><a class="button" href="#safety-page">Read safety principles <span aria-hidden="true">↗</span></a></aside></div></section>
+        <header class="hero hero-small" id="ammunition-page"><img class="hero-media" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Ammunition_box_%28AM_1932.233-1%29.jpg/1280px-Ammunition_box_%28AM_1932.233-1%29.jpg" alt="Historic ammunition box in a museum collection" loading="lazy"><div class="hero-content"><span class="eyebrow">The collection · 02</span><h1>Ammunition<br><span>explained</span></h1><p class="hero-copy">A high-level guide to cartridge components, broad classifications, terminology and environmental responsibility.</p></div><a class="scroll-cue" href="#anatomy"><span>Explore anatomy</span><i></i></a></header>
+        <section class="section" id="anatomy"><div class="wrap">
+            <div class="section-heading reveal"><span class="eyebrow">Interactive learning diagram</span><h2>General cartridge anatomy</h2><hr class="rule"><p>Select a numbered point or label to explore a component. This schematic is conceptual and not to scale.</p></div>
+            <div class="diagram-layout reveal">
+                <div class="cartridge-diagram" role="group" aria-label="Illustrative cartridge diagram with four interactive component markers"><div class="cartridge-art" aria-hidden="true"></div><button class="diagram-pin pin-projectile" data-component="projectile" aria-label="Explain projectile" aria-pressed="true">1</button><button class="diagram-pin pin-case" data-component="case" aria-label="Explain case" aria-pressed="false">2</button><button class="diagram-pin pin-propellant" data-component="propellant" aria-label="Explain propellant" aria-pressed="false">3</button><button class="diagram-pin pin-primer" data-component="primer" aria-label="Explain primer" aria-pressed="false">4</button></div>
+                <div><div class="component-list" role="group" aria-label="Cartridge components"><button class="component-button" data-component="projectile" aria-pressed="true"><span>01</span><span><strong>Projectile</strong><small>The object that leaves the cartridge</small></span></button><button class="component-button" data-component="case" aria-pressed="false"><span>02</span><span><strong>Case</strong><small>The container for the components</small></span></button><button class="component-button" data-component="propellant" aria-pressed="false"><span>03</span><span><strong>Propellant</strong><small>A source of expanding gas</small></span></button><button class="component-button" data-component="primer" aria-pressed="false"><span>04</span><span><strong>Primer</strong><small>An ignition component</small></span></button></div><div class="component-description" id="component-description" aria-live="polite"><strong>Projectile</strong><p>The object that leaves the cartridge during operation. Different cartridge families have different designs and histories.</p></div></div>
+            </div>
+        </div></section>
+        <section class="section" style="padding-top:0"><div class="wrap">
+            <div class="section-heading reveal"><span class="eyebrow">Classification &amp; terminology</span><h2>One subject, many histories</h2><hr class="rule"></div>
+            <div class="info-grid">
+                <article class="info-card reveal"><h3>Rimfire &amp; centerfire</h3><p>Broad labels describing where an ignition component is located in a cartridge. Each reflects a different design history; terms alone do not describe compatibility.</p></article>
+                <article class="info-card reveal"><h3>Shotshells</h3><p>A broad cartridge family associated with shotguns. Historic and modern examples vary in construction and application.</p></article>
+                <article class="info-card reveal"><h3>Black powder</h3><p>A historic propellant associated with earlier firearm eras. It differs from modern propellants and requires specialist conservation knowledge.</p></article>
+            </div>
+            <div class="target-showcase reveal" style="margin-top:2rem"><div class="serif"><span class="eyebrow">A useful distinction</span><h2>Caliber is not the whole cartridge.</h2><p>“Caliber” generally refers to a bore or projectile diameter, while a cartridge designation names a complete cartridge type. Similar-sounding names are not a guide to compatibility; authoritative references and qualified professionals are essential.</p></div><div class="panel"><h3>Historical development</h3><p>Over centuries, ammunition evolved from separately prepared components to integrated cartridge designs. That change influenced manufacturing, logistics and the broader history of firearms technology.</p><h3>Environment &amp; safety</h3><p>Lead contamination and waste are continuing concerns at shooting ranges. Secure storage, lawful disposal and appropriate environmental practices matter. This site does not provide manufacturing, modification or reloading advice.</p></div></div>
+        </div></section>
+        <header class="hero hero-small" id="marksmanship-page"><img class="hero-media" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Nordic_Field_Shooting_paper_target_17x9.jpg/1280px-Nordic_Field_Shooting_paper_target_17x9.jpg" alt="Paper target used in Nordic field shooting" loading="lazy"><div class="hero-content"><span class="eyebrow">The collection · 03</span><h1>The science<br>of <span>precision</span></h1><p class="hero-copy">A cultural and scientific look at marksmanship as a regulated sporting discipline, shaped by measurement, concentration and shared standards.</p></div><a class="scroll-cue" href="#disciplines"><span>Explore the discipline</span><i></i></a></header>
+        <section class="section" id="disciplines"><div class="wrap">
+            <div class="section-heading reveal"><span class="eyebrow">Sport &amp; tradition</span><h2>Competition through a changing world</h2><hr class="rule"><p>Organized target sports developed alongside clubs, national associations and international rule-making. Shooting has featured in the modern Olympic Games since 1896, with a changing programme governed by strict regulations.</p></div>
+            <div class="discipline-grid">
+                <article class="discipline-card reveal"><span class="number">01 / Precision</span><h3>Rifle disciplines</h3><p>Regulated events use formal target layouts, equipment rules and scored results to make performance measurable and comparable.</p></article>
+                <article class="discipline-card reveal"><span class="number">02 / Precision</span><h3>Pistol disciplines</h3><p>Sporting categories are defined by governing-body rules, standardized targets and carefully controlled competition conditions.</p></article>
+                <article class="discipline-card reveal"><span class="number">03 / Moving targets</span><h3>Clay target sports</h3><p>Trap, skeet and related events form a distinct family of sports, with prescribed range layouts and safety procedures.</p></article>
+                <article class="discipline-card reveal"><span class="number">04 / Stewardship</span><h3>Rules &amp; officials</h3><p>Qualified officials, approved facilities and event regulations provide the framework for organized sporting participation.</p></article>
+            </div>
+        </div></section>
+        <section class="section" style="padding-top:0"><div class="wrap">
+            <div class="target-showcase reveal"><button class="lightbox-trigger" type="button" data-lightbox="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Nordic_Field_Shooting_paper_target_17x9.jpg/1280px-Nordic_Field_Shooting_paper_target_17x9.jpg" data-caption="Paper target used for Nordic field shooting."><div class="target-art" role="img" aria-label="Illustration of a concentric-ring target"></div></button><div><span class="eyebrow">Visual history</span><h2>Targets, rings &amp; measurement</h2><p>Early paper targets popularized concentric rings and center-focused scoring. Modern disciplines use formal target faces and scoring protocols; electronic systems can support precise measurement and transparent results.</p><p>Tap the target illustration to view an image gallery detail.</p><a class="text-link" href="#safety-page">Range safety &amp; responsible participation →</a></div></div>
+        </div></section>
+        <section class="section" style="padding-top:0"><div class="wrap">
+            <div class="section-heading reveal"><span class="eyebrow">Beyond the score</span><h2>Precision depends on systems</h2></div>
+            <div class="info-grid">
+                <article class="info-card reveal"><h3>Measurement</h3><p>Scoring turns small differences into comparable results. Calibration, clear rules and consistent measurement underpin fair competition.</p></article>
+                <article class="info-card reveal"><h3>Concentration</h3><p>Sport places demands on attention, patience and emotional regulation. Mental preparation is discussed here as an athletic and human dimension, not a technique guide.</p></article>
+                <article class="info-card reveal"><h3>Protective equipment</h3><p>Approved eye and hearing protection, supervised instruction and compliance with venue rules are central to responsible participation.</p></article>
+            </div>
+            <details class="panel reveal" style="margin-top:1rem"><summary class="text-link" style="cursor:pointer">Read more about participation standards</summary><p style="margin-top:1rem">Sporting regulations differ among disciplines and governing bodies. Participants should review current official rulebooks, follow range officers’ directions and take instruction from qualified professionals at approved facilities. This overview does not teach weapon handling or performance techniques.</p></details>
+        </div></section>
+        <header class="hero hero-small" id="history-page"><img class="hero-media" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Vihorlat_Museum_in_Humenn%C3%A9_-_History_and_art_history_permanent_exhibition_-_Hallway_with_Andr%C3%A1ssy_arms%2C_armour_and_trophy_collection_-_Historic_firearms%2C_17th-19th_century%2C_including_antique_rifles%2C_shotguns%2C_wall_guns_%28October_2026%29.jpg/1280px-thumbnail.jpg" alt="Historic firearms and armour in a Vihorlat Museum gallery" loading="lazy"><div class="hero-content"><span class="eyebrow">The collection · 04</span><h1>Technology<br>through <span>time</span></h1><p class="hero-copy">A concise timeline of broad developments in firearms technology, manufacturing and historical classification.</p></div><a class="scroll-cue" href="#timeline-section"><span>Travel through time</span><i></i></a></header>
+        <section class="section" id="timeline-section"><div class="wrap">
+            <div class="section-heading reveal"><span class="eyebrow">Interactive timeline</span><h2>Milestones &amp; changing contexts</h2><hr class="rule"><p>Open each milestone to read a short historical note. Dates are approximate and the history of firearms technology developed differently across regions.</p></div>
+            <div class="timeline" id="timeline" aria-label="Historical timeline"></div>
+            <div class="panel reveal" style="margin-top:3rem"><span class="eyebrow">How to read this timeline</span><h3>Technology exists in context.</h3><p>These milestones summarize developments rather than offering a complete global history. Military, sporting and civilian technologies overlap, and legal classifications vary by jurisdiction. Museum collections and specialist historians provide deeper regional detail.</p></div>
+        </div></section>
+        <header class="hero hero-small" id="safety-page"><img class="hero-media" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/National_World_War_II_Museum_exhibit%2C_New_Orleans%2C_January_2023_Firearms.jpg/1280px-National_World_War_II_Museum_exhibit%2C_New_Orleans%2C_January_2023_Firearms.jpg" alt="Firearms presented in a museum exhibition" loading="lazy"><div class="hero-content"><span class="eyebrow">Essential reading</span><h1>Safety &amp;<br><span>responsibility</span></h1><p class="hero-copy">Responsible firearms education begins with secure storage, respect for the law and advice from qualified professionals.</p></div><a class="scroll-cue" href="#principles"><span>Read the principles</span><i></i></a></header>
+        <section class="section" id="principles"><div class="wrap">
+            <div class="section-heading reveal"><span class="eyebrow">Core principles</span><h2>Safety is a shared responsibility.</h2><hr class="rule"><p>This general educational information is not a substitute for certified, in-person instruction or jurisdiction-specific legal advice.</p></div>
+            <div class="principle-grid">
+                <article class="principle-card reveal"><span class="symbol" aria-hidden="true">01</span><h3>Treat as loaded</h3><p>Always treat every firearm as loaded, regardless of its appearance or what another person says.</p></article>
+                <article class="principle-card reveal"><span class="symbol" aria-hidden="true">02</span><h3>Keep a safe direction</h3><p>Never point a firearm toward anyone or anything you do not intend to shoot; remain aware of people and surroundings.</p></article>
+                <article class="principle-card reveal"><span class="symbol" aria-hidden="true">03</span><h3>Keep clear of the trigger</h3><p>Keep your finger away from the trigger until you have identified your target and made a conscious decision to fire.</p></article>
+                <article class="principle-card reveal"><span class="symbol" aria-hidden="true">04</span><h3>Know what is beyond</h3><p>Identify the target and what lies beyond it. If there is uncertainty, do not proceed; seek qualified instruction.</p></article>
+                <article class="principle-card reveal"><span class="symbol" aria-hidden="true">05</span><h3>Keep access controlled</h3><p>Secure storage should prevent access by children and other unauthorized people. Follow local requirements and seek professional advice on appropriate storage.</p></article>
+                <article class="principle-card reveal"><span class="symbol" aria-hidden="true">06</span><h3>Learn under supervision</h3><p>Anyone seeking education should do so through qualified instructors and established organizations that prioritize safety and lawful practice.</p></article>
+                <article class="principle-card reveal"><span class="symbol" aria-hidden="true">07</span><h3>Use protective equipment</h3><p>Approved eye and hearing protection are standard in shooting-sport environments. Follow the specific requirements of the venue and governing body.</p></article>
+                <article class="principle-card reveal"><span class="symbol" aria-hidden="true">08</span><h3>Know the law</h3><p>Ownership, transport, storage and sporting use are regulated differently across countries and regions. Verify the current rules that apply to you.</p></article>
+            </div>
+        </div></section>
+        <section class="section" style="padding-top:0"><div class="wrap">
+            <div class="safety-callout reveal"><span class="eyebrow">Secure storage &amp; lawful ownership</span><h2>Secure, lawful and inaccessible to unauthorized people.</h2><p>Storage standards differ by jurisdiction. Consult local authorities and qualified safety professionals for legal requirements and suitable secure-storage guidance.</p></div>
+            <div class="section-heading reveal" style="margin-top:4rem"><span class="eyebrow">Global context</span><h2>Regulation differs around the world.</h2><p>Countries and regions may require licensing, registration, training, storage standards or other controls. No single summary can replace local law.</p></div>
+            <ul class="safety-list reveal"><li><strong>Check primary sources</strong><span>Consult current government and regulatory guidance in your jurisdiction.</span></li><li><strong>Ask a qualified professional</strong><span>Seek guidance from certified instructors and legal experts where appropriate.</span></li><li><strong>Follow venue requirements</strong><span>Sporting facilities have their own rules, officials and protective-equipment standards.</span></li><li><strong>Keep safety current</strong><span>Regulations and recognized standards can change; confirm current information regularly.</span></li></ul>
+        </div></section>
+        <header class="hero hero-small" id="about-page"><img class="hero-media" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Vihorlat_Museum_in_Humenn%C3%A9_-_History_and_art_history_permanent_exhibition_-_Hallway_with_Andr%C3%A1ssy_arms%2C_armour_and_trophy_collection_-_Historic_firearms%2C_17th-19th_century%2C_including_antique_rifles%2C_shotguns%2C_wall_guns_%28October_2026%29.jpg/1280px-thumbnail.jpg" alt="Historic firearms displayed in the Vihorlat Museum" loading="lazy"><div class="hero-content"><span class="eyebrow">About the project</span><h1>A museum for<br><span>curious minds.</span></h1><p class="hero-copy">Grandson Armoury brings together accessible history, engineering concepts and sporting context in a responsible educational resource.</p></div></header>
+        <section class="section"><div class="wrap">
+            <div class="section-heading reveal"><span class="eyebrow">Our purpose</span><h2>History, context and care.</h2><hr class="rule"><p>Grandson Armoury is an independent educational website about firearms, ammunition, marksmanship as a sport and military technology. It is designed as a digital museum—not an instruction platform.</p></div>
+            <div class="info-grid">
+                <article class="info-card reveal"><h3>Design exploration</h3><p>Browse models, manufacturers, broad design classifications and the context behind different firearm families.</p></article>
+                <article class="info-card reveal"><h3>High-level explanation</h3><p>Our entries introduce broad classifications and general concepts without operational procedures, tactical advice or performance optimization.</p></article>
+                <article class="info-card reveal"><h3>Responsible perspective</h3><p>Safety, secure storage, legal responsibility and supervised professional education are central to our approach.</p></article>
+            </div>
+            <div class="panel reveal" style="margin-top:2rem"><span class="eyebrow">Built with the web platform</span><h3>Accessible by design.</h3><p>The site uses semantic HTML, responsive CSS and vanilla JavaScript. It includes keyboard-accessible controls, reduced-motion support, readable contrast and a light reading mode.</p><p>Historical interpretation is necessarily selective; consult museums, primary sources, subject specialists and official regulations for further research.</p></div>
+            <section class="panel reveal" style="margin-top:1rem" aria-labelledby="image-credits"><span class="eyebrow">Image sources</span><h3 id="image-credits">Credits &amp; licenses</h3><p>Images are sourced from Wikimedia Commons and linked from the relevant collection entries. Some are illustrative category or model-family references rather than photographs of the exact variant. Please check each file page for current licensing terms.</p><ul class="credit-list">
+                <li><a href="https://commons.wikimedia.org/wiki/File:Glock_17.JPG" target="_blank" rel="noopener noreferrer">Glock 17 photo</a> — Sprenger, public domain.</li>
+                <li><a href="https://commons.wikimedia.org/wiki/File:SIG_Sauer_P320_compact_pistol.jpg" target="_blank" rel="noopener noreferrer">SIG Sauer P320 photo</a> — Rouven74, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>.</li>
+                <li><a href="https://commons.wikimedia.org/wiki/File:SIG_Sauer_P365_left_side.jpg" target="_blank" rel="noopener noreferrer">SIG Sauer P365 photo</a> — Digitallymade, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>.</li>
+                <li><a href="https://commons.wikimedia.org/wiki/File:Beretta-92FS.jpg" target="_blank" rel="noopener noreferrer">Beretta 92FS photo</a> — Picanox, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>.</li>
+                <li><a href="https://commons.wikimedia.org/wiki/File:CZ_P-10_C_left.jpg" target="_blank" rel="noopener noreferrer">CZ P-10 C photo</a> — Land68, <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0</a>.</li>
+                <li><a href="https://commons.wikimedia.org/wiki/File:FN_SCAR-L_and_SCAR-H.png" target="_blank" rel="noopener noreferrer">FN SCAR-L and SCAR-H photo</a> — United States Special Operations Command, public domain.</li>
+                <li><a href="https://commons.wikimedia.org/wiki/File:HK416N.png" target="_blank" rel="noopener noreferrer">HK416N photo</a> — Dybdal, <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0</a>.</li>
+                <li><a href="https://commons.wikimedia.org/wiki/File:PEO_M4_Carbine_RAS_M68_CCO.png" target="_blank" rel="noopener noreferrer">M4 Carbine photo</a> — PEO Soldier / U.S. Army, public domain.</li>
+                <li><a href="https://commons.wikimedia.org/wiki/File:National_World_War_II_Museum_exhibit,_New_Orleans,_January_2023_Firearms.jpg" target="_blank" rel="noopener noreferrer">“National World War II Museum exhibit, New Orleans, January 2023 Firearms”</a> — Kevin O’Brien, <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0</a>.</li>
+                <li><a href="https://commons.wikimedia.org/wiki/File:Vihorlat_Museum_in_Humenn%C3%A9_-_History_and_art_history_permanent_exhibition_-_Hallway_with_Andr%C3%A1ssy_arms,_armour_and_trophy_collection_-_Historic_firearms,_17th-19th_century,_including_antique_rifles,_shotguns,_wall_guns_(October_2026).jpg" target="_blank" rel="noopener noreferrer">Vihorlat Museum historic firearms exhibition</a> — ZemplinTemplar, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>.</li>
+                <li><a href="https://commons.wikimedia.org/wiki/File:France_service_revolver,_Model_1892,_8_mm_-_National_World_War_I_Museum_-_Kansas_City,_MO_-_DSC07474-black.jpg" target="_blank" rel="noopener noreferrer">“France service revolver, Model 1892, 8 mm”</a> — Daderot, public domain.</li>
+                <li><a href="https://commons.wikimedia.org/wiki/File:Colt,_Model_1911_US_Army_Semi-Automatic_Pistol,_-WW1-_(48709059466).jpg" target="_blank" rel="noopener noreferrer">“Colt, Model 1911 US Army Semi-Automatic Pistol”</a> — Auckland Museum Collections, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>.</li>
+                <li><a href="https://commons.wikimedia.org/wiki/File:Rifle,_bolt_action_(AM_776242-1).jpg" target="_blank" rel="noopener noreferrer">“Rifle, bolt action (AM 776242-1)”</a> — Savage Arms Company; Holland &amp; Holland, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>.</li>
+                <li><a href="https://commons.wikimedia.org/wiki/File:Shotgun_(48708751986).jpg" target="_blank" rel="noopener noreferrer">“Shotgun (48708751986)”</a> — Auckland Museum Collections, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>.</li>
+                <li><a href="https://commons.wikimedia.org/wiki/File:English_flintlock_blunderbuss.jpeg" target="_blank" rel="noopener noreferrer">“English flintlock blunderbuss”</a> — public domain.</li>
+                <li><a href="https://commons.wikimedia.org/wiki/File:Matchlock_Musket_MET_271767.jpg" target="_blank" rel="noopener noreferrer">“Matchlock Musket MET 271767”</a> — The Metropolitan Museum of Art, <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0</a>.</li>
+                <li><a href="https://commons.wikimedia.org/wiki/File:Nordic_Field_Shooting_paper_target_17x9.jpg" target="_blank" rel="noopener noreferrer">“Nordic Field Shooting paper target 17x9”</a> — Sauer202, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>.</li>
+                <li><a href="https://commons.wikimedia.org/wiki/File:Ammunition_box_(AM_1932.233-1).jpg" target="_blank" rel="noopener noreferrer">“Ammunition box (AM 1932.233-1)”</a> — author unknown, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>.</li>
+            </ul></section>
+        </div></section>
+    </main>
+    <div class="modal-backdrop" id="exhibit-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <article class="exhibit-modal">
+            <button class="modal-close" id="modal-close" type="button" aria-label="Close entry">×</button>
+            <img class="modal-hero" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="">
+            <div class="modal-content"><span class="card-kicker modal-kicker"></span><h2 id="modal-title"></h2><p class="modal-intro"></p><a class="image-credit modal-credit" href="#" target="_blank" rel="noopener noreferrer"></a><div class="modal-details"></div><div class="related-models" id="related-models"></div></div>
+        </article>
+    </div>
+    <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Image detail"><button class="modal-close" id="lightbox-close" type="button" aria-label="Close image">×</button><figure><img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt=""><figcaption class="lightbox-caption"></figcaption></figure></div>
+    <footer><div class="wrap">
+        <div class="footer-grid"><div class="footer-brand"><h2>GRANDSON <span>ARMOURY</span></h2><p>A playful, responsible guide to firearm design, classification and history.</p></div><div class="footer-col"><h3>Explore</h3><ul><li><a href="#collection-page">Firearms collection</a></li><li><a href="#ammunition-page">Ammunition</a></li><li><a href="#marksmanship-page">Marksmanship</a></li></ul></div><div class="footer-col"><h3>More</h3><ul><li><a href="#history-page">History</a></li><li><a href="#safety-page">Safety &amp; responsibility</a></li><li><a href="#about-page">About &amp; sources</a></li></ul></div></div>
+        <div class="footer-bottom"><p>© 2026 Grandson Armoury Educational Encyclopedia.</p><p>Educational identification and historical context only. No firing, tactical, manufacturing or modification instructions.</p></div>
+    </div></footer>
+    <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top">↑</button>
+</body>
+</html>
